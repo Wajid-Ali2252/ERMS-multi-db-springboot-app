@@ -1,12 +1,9 @@
-package ERMS.Project.ERMS.Project.Dto;
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+package ERMS.Project.ERMS.Project.Dto.request;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
-import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 
@@ -17,7 +14,7 @@ public class UserRequestDto {
 
     private Integer teamId;
 
-    @NotBlank(message =  "Role must be required")
+    @NotNull(message =  "Role must be required")
     private Integer roleId;
 
     @NotBlank(message = "First name must be required")
@@ -33,7 +30,7 @@ public class UserRequestDto {
     @NotBlank(message = "Username must be required")
     @Length(max = 20, message = "Username is too long")
     private String loginId;
-
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @NotBlank(message = "Password must be required")
     @Length(max = 20, message = "Username is too long")
     private String password;
@@ -48,7 +45,7 @@ public class UserRequestDto {
 
     @NotBlank(message = "userCell must be required")
     @Length(max = 11, message = "userCell cell length should be 11 digit")
-    private Integer userCell;
+    private String userCell;
 
     private String phone;
     @NotBlank(message = "Address must be required")
@@ -64,9 +61,9 @@ public class UserRequestDto {
     private String bankCode;
 
 
-    private Double bankCharges;
+    private BigDecimal bankCharges;
 
-    @NotBlank(message = "City must be required")
+    @NotNull(message = "City is required")
     private Integer cityId;
 
     private Integer userStatus;
@@ -81,12 +78,15 @@ public class UserRequestDto {
     private String personalEmail;
 
 
-    private Integer personalCell;
+    private String personalCell;
 
-    @NotBlank(message = "City must be required")
+    @NotBlank(message = "EmployeeNumber must be required")
     private String employeeNumber;
 
     private Integer parentUsersId;
+
+
+
 
 
 
@@ -105,7 +105,7 @@ public class UserRequestDto {
 
 
 
-    public void setBankCharges(Double bankCharges) {
+    public void setBankCharges(BigDecimal bankCharges) {
         this.bankCharges = bankCharges;
     }
 
@@ -191,7 +191,7 @@ public class UserRequestDto {
     }
 
 
-    public void setPersonalCell(Integer personalCell) {
+    public void setPersonalCell(String personalCell) {
         this.personalCell = personalCell;
     }
 
@@ -207,14 +207,116 @@ public class UserRequestDto {
         this.phone = phone;
     }
 
+    public  String getAddress() {
+        return address;
+    }
 
+    public Boolean getAllowExternalAccess() {
+        return allowExternalAccess;
+    }
+
+    public BigDecimal getBankCharges() {
+        return bankCharges;
+    }
+
+    public String getBankCode() {
+        return bankCode;
+    }
+
+    public Integer getCityId() {
+        return cityId;
+    }
+
+    public  String getCnicNumber() {
+        return cnicNumber;
+    }
+
+    public Timestamp getCreationDate() {
+        return creationDate;
+    }
+
+    public  String getEmail() {
+        return email;
+    }
+
+    public  String getEmployeeNumber() {
+        return employeeNumber;
+    }
+
+    public  String getFirstName() {
+        return firstName;
+    }
+
+    public Timestamp getLastLogin() {
+        return lastLogin;
+    }
+
+    public  String getLastName() {
+        return lastName;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public String getMiddleName() {
+        return middleName;
+    }
+
+    public Timestamp getModifiedDate() {
+        return modifiedDate;
+    }
+
+    public Integer getParentUsersId() {
+        return parentUsersId;
+    }
+
+    public  String getPassword() {
+        return password;
+    }
+
+    public String getPersonalCell() {
+        return personalCell;
+    }
+
+    public String getPersonalEmail() {
+        return personalEmail;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getRememberToken() {
+        return rememberToken;
+    }
+
+    public  Integer getRoleId() {
+        return roleId;
+    }
+
+    public Integer getTeamId() {
+        return teamId;
+    }
+
+    public String getUserCell() {
+        return userCell;
+    }
+
+    public Integer getUsersId() {
+        return usersId;
+    }
+
+    public Integer getUserStatus() {
+        return userStatus;
+    }
 
     public void setRememberToken(String rememberToken) {
         this.rememberToken = rememberToken;
     }
 
 
-    public void setRoleId(Integer roleId) {
+    public void setRoleId() {
         this.roleId = roleId;
     }
 
@@ -224,7 +326,7 @@ public class UserRequestDto {
     }
 
 
-    public void setUserCell(Integer userCell) {
+    public void setUserCell(String userCell) {
         this.userCell = userCell;
     }
 
@@ -238,4 +340,6 @@ public class UserRequestDto {
     public void setUserStatus(Integer userStatus) {
         this.userStatus = userStatus;
     }
+
+
 }

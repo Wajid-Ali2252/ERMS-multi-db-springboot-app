@@ -1,5 +1,5 @@
 
-package ERMS.Project.ERMS.Project.Dto;
+package ERMS.Project.ERMS.Project.Dto.response;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;

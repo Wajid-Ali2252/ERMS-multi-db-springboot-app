@@ -1,8 +1,12 @@
 package ERMS.Project.ERMS.Project.mysql.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
+
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -16,8 +20,7 @@ public class User {
     @Column(name = "teams_teamID")
     private Integer teamId;
 
-    @Column(name = "role_id", nullable = false)
-    private Integer roleId;
+
 
     @Column(name = "usersFirstName", length = 50, nullable = false)
     private String firstName;
@@ -41,7 +44,7 @@ public class User {
     private String email;
 
     @Column(name = "userCell")
-    private Integer userCell;
+    private String userCell;
 
     @Column(name = "usersPhone", length = 25)
     private String phone;
@@ -65,8 +68,7 @@ public class User {
     @Column(name = "bank_charges", precision = 5, scale = 2)
     private BigDecimal bankCharges;
 
-    @Column(name = "city_id")
-    private Integer cityId;
+
 
     @Column(name = "userStatus")
     private Integer userStatus;
@@ -81,13 +83,40 @@ public class User {
     private String personalEmail;
 
     @Column(name = "personalCell")
-    private Integer personalCell;
+    private String personalCell;
 
     @Column(name = "employeeNumber", length = 20)
     private String employeeNumber;
 
     @Column(name = "parent_usersId")
     private Integer parentUsersId;
+
+    @Valid
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "city_id")
+  //  @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    City city;
+
+    @Valid
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "role_id")
+//    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    Role role;
+
+
+
+
+
+
+
+
+    public  User()
+    {
+
+    }
+    public User(String loginId, String firstName, String lastName, String email, String address) {
+    }
+
 
     // Getters and Setters
 
@@ -107,13 +136,7 @@ public class User {
         this.teamId = teamId;
     }
 
-    public Integer getRoleId() {
-        return roleId;
-    }
 
-    public void setRoleId(Integer roleId) {
-        this.roleId = roleId;
-    }
 
     public String getFirstName() {
         return firstName;
@@ -132,7 +155,7 @@ public class User {
     }
 
     public String getLastName() {
-        return lastName;
+        return this.lastName;
     }
 
     public void setLastName(String lastName) {
@@ -171,11 +194,11 @@ public class User {
         this.email = email;
     }
 
-    public Integer getUserCell() {
+    public String getUserCell() {
         return userCell;
     }
 
-    public void setUserCell(Integer userCell) {
+    public void setUserCell(String userCell) {
         this.userCell = userCell;
     }
 
@@ -235,13 +258,7 @@ public class User {
         this.bankCharges = bankCharges;
     }
 
-    public Integer getCityId() {
-        return cityId;
-    }
 
-    public void setCityId(Integer cityId) {
-        this.cityId = cityId;
-    }
 
     public Integer getUserStatus() {
         return userStatus;
@@ -275,11 +292,11 @@ public class User {
         this.personalEmail = personalEmail;
     }
 
-    public Integer getPersonalCell() {
+    public String getPersonalCell() {
         return personalCell;
     }
 
-    public void setPersonalCell(Integer personalCell) {
+    public void setPersonalCell(String personalCell) {
         this.personalCell = personalCell;
     }
 
@@ -298,4 +315,9 @@ public class User {
     public void setParentUsersId(Integer parentUsersId) {
         this.parentUsersId = parentUsersId;
     }
+    public City getCity() { return city; }
+    public void setCity(City city) { this.city = city; }
+
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
 }
